@@ -16,4 +16,5 @@
     <string name="hello_world_starter">Hello, Compose World!</string>
     <string name="hello_compose_codelab">Welcome to Compose Codelab!</string>
     <string name="more">More</string>
+    <string name="device_shape">Device Shape</string>
 </resources>

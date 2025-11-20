@@ -63,45 +63,50 @@ fun WearApp() {
     WearAppTheme {
         /* *************************** Part 4: Wear OS Scaffold *************************** */
         // TODO (Start): Create a AppScaffold (Wear Version)
+        AppScaffold {
+            /* *************************** Part 4: Wear OS Scaffold *************************** */
+            // TODO (Start): Create a ScreenScaffold (Wear Version)
+            ScreenScaffold {
+                /* *************************** Part 11: EdgeButton *************************** */
+                // TODO: Add a EdgeButton (можна додати пізніше)
 
-        // TODO: Swap to TransformingLazyColumnState
-        val listState = rememberLazyListState()
+                // Оголошуємо модифікатори
+                val contentModifier = Modifier
+                val iconModifier = Modifier
 
-        /* *************************** Part 4: Wear OS Scaffold *************************** */
-        // TODO (Start): Create a ScreenScaffold (Wear Version)
+                // TODO: Swap to TransformingLazyColumnState
+                val listState = rememberLazyListState()
 
-        /* *************************** Part 11: EdgeButton *************************** */
-        // TODO: Add a EdgeButton
+                /* *************************** Part 3: ScalingLazyColumn *************************** */
+                // TODO: Swap a TransformingLazyColumn (Wear's version of LazyColumn)
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        top = 32.dp,
+                        start = 8.dp,
+                        end = 8.dp,
+                        bottom = 32.dp,
+                    ),
+                    verticalArrangement = Arrangement.Center,
+                    state = listState,
+                ) {
+                    // TODO: Remove item; for beginning only.
+                    item { StartOnlyTextComposables() }
 
-        /* *************************** Part 3: ScalingLazyColumn *************************** */
-        // TODO: Swap a TransformingLazyColumn (Wear's version of LazyColumn)
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                top = 32.dp,
-                start = 8.dp,
-                end = 8.dp,
-                bottom = 32.dp,
-            ),
-            verticalArrangement = Arrangement.Center,
-            state = listState,
-        ) {
-            // TODO: Remove item; for beginning only.
-            item { StartOnlyTextComposables() }
+                    /* ******************* Part 1: Simple composables ******************* */
+                    item { ButtonExample(contentModifier, iconModifier) }
+                    item { TextExample(contentModifier) }
+                    item { CardExample(contentModifier, iconModifier) }
 
-            /* ******************* Part 1: Simple composables ******************* */
-            item { IconButtonExample() }
-            item { TextExample() }
-            item { CardExample() }
-
-            /* ********************* Part 2: Wear unique composables ********************* */
-            item { ChipExample() }
-            item { SwitchChipExample() }
+                    /* ********************* Part 2: Wear unique composables ********************* */
+                    item { ChipExample(contentModifier) } // ✅ Тільки один параметр
+                    item { SwitchChipExample(contentModifier) }
+                }
+            }
+            // TODO (End): Create a ScreenScaffold (Wear Version)
         }
-
-        // TODO (End): Create a ScreenScaffold (Wear Version)
+        // TODO (End): Create a AppScaffold (Wear Version)
     }
-    // TODO (End): Create a AppScaffold (Wear Version)
 }
 
 @WearPreviewDevices
